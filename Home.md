@@ -1,5 +1,11 @@
 # Customization
 
+## Character ordering in new frames
+
+Set this to maintain the ordering of the window character assignment in old frames after you open a new one 
+
+    (setq aw-reverse-frame-list t)
+
 ## Manage 100% Window operations
 
 A way to customize *ace-window* to perform all of the my windows operations through it:
