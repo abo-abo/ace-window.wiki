@@ -2,7 +2,7 @@
 
 ## Character ordering in new frames
 
-Set this to maintain the ordering of the window character assignment in old frames after you open a new one 
+Set this to maintain the ordering of the window character assignment in old frames after you open a new one:
 
     (setq aw-reverse-frame-list t)
 
