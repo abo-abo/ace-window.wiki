@@ -6,6 +6,18 @@ Set this to maintain the ordering of the window character assignment in old fram
 
     (setq aw-reverse-frame-list t)
 
+## Cursor in non selected windows
+
+I set the cursor in non-selected windows, but that can overlap with the ace-window characters.
+
+    (setq-default cursor-in-non-selected-windows 'hollow)
+
+You can advice aw-select and let-bind cursor-in-non-selected-windows to nil:
+
+    (define-advice aw-select (:around (fun &rest r) cursor-stuff)
+      (let ((cursor-in-non-selected-windows nil))
+        (apply fun r)))
+
 ## Manage 100% Window operations
 
 A way to customize *ace-window* to perform all of the my windows operations through it:
