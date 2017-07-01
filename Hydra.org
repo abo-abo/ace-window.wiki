@@ -41,7 +41,7 @@ _d_: kill-and-delete-frame     _n_: new-frame-right       _w_: ace-delete-window
 *** Ace Window Keys and Dispatch
 
 #+BEGIN_SRC emacs-lisp
- ;; ace-window use home row
+ ;; ace-window uses home row
 (setq aw-keys '(?a ?s ?d ?f ?j ?k ?l))
 
 (setq aw-dispatch-alist
