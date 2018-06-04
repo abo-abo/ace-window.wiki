@@ -42,7 +42,7 @@ A way to customize *ace-window* to perform all of the my windows operations thro
                   (?m delete-other-windows "Ace - Maximize Window")
                   (?g delete-other-windows)
                   (?b balance-windows)
-                  (?u winner-undo)
+                  (?u (lambda () (progn (winner-undo) (setq this-command 'winner-undo))))
                   (?r winner-redo)))
 
           (when (package-installed-p 'hydra)
