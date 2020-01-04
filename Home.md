@@ -25,6 +25,12 @@ A way to customize *ace-window* to perform all of the my windows operations thro
 ![customized](https://cloud.githubusercontent.com/assets/390964/7583437/86180fa6-f895-11e4-80ef-c24a7bdf9bf6.png)
 
 ```emacs
+(defun joe-scroll-other-window()
+  (interactive)
+  (scroll-other-window 1))
+(defun joe-scroll-other-window-down ()
+  (interactive)
+  (scroll-other-window-down 1))
 (use-package ace-window
     :ensure t
     :defer 1
