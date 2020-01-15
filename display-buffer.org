@@ -1,0 +1,20 @@
+* Intro
+Have =pop-to-buffer= or ==display-buffer= use =ace-window= to select its window.
+
+See [[https://github.com/abo-abo/ace-window/pull/187][#187]].
+
+* Sample config
+#+begin_src elisp
+(setq display-buffer-base-action
+      '((display-buffer-reuse-window
+         ace-display-buffer)))
+
+(setq display-buffer-alist
+      '(("\\*help\\[R" (display-buffer-reuse-mode-window
+                        ace-display-buffer))
+        ("\\*helm"
+         ;; see also: `helm-split-window-default-fn'
+         (display-buffer-pop-up-window))
+        ("magit-diff:" (ace-display-buffer)
+         (inhibit-same-window . t))))
+#+end_src
