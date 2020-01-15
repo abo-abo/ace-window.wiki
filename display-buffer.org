@@ -9,9 +9,7 @@ See [[https://github.com/abo-abo/ace-window/pull/187][#187]].
       '((display-buffer-reuse-window
          ace-display-buffer)))
 
-(setq display-buffer-base-action '((display-buffer-reuse-window
-                                    ace-display-buffer))
-      display-buffer-alist '(("\\*help\\[R" (display-buffer-reuse-mode-window
+(setq display-buffer-alist '(("\\*help\\[R" (display-buffer-reuse-mode-window
                                              ace-display-buffer)
                               (reusable-frames . nil))
                              ("\\*R" nil (reusable-frames . nil))
