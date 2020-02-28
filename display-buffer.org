@@ -9,20 +9,17 @@ See [[https://github.com/abo-abo/ace-window/pull/187][#187]].
       '((display-buffer-reuse-window
          ace-display-buffer)))
 
-(setq display-buffer-alist '(("\\*help\\[R" (display-buffer-reuse-mode-window
+(setq display-buffer-alist `(("\\*help\\[R" (display-buffer-reuse-mode-window
                                              ace-display-buffer)
                               (reusable-frames . nil))
                              ("\\*R" nil (reusable-frames . nil))
-                             ("\\*helm"
-                              ;; see also: `helm-split-window-default-fn'
-                              (display-buffer-pop-up-window))
+                             ,(cons "\\*helm" display-buffer-fallback-action)
                              ("magit-diff:" nil
                               (inhibit-same-window . t))))
 #+end_src
 Explanation of sample config:
 - =display-buffer-base-action=: Set the default =display-buffer= action to reuse an existing window already displaying the buffer; if no such window exists, use =ace-window= to select a window.
 - =display-buffer-alist=: Add further tweaks for helm, magit, and R/ESS.
-  - Helm: Don't use =ace-display-buffer= for Helm windows, just pop them up in a new or existing window.
-    - Note that Helm uses some additional logic for window configuration, and will use an existing window when appropriate, even though =display-buffer-pop-up-window= normally creates a new window.
+  - Helm: Don't use =ace-display-buffer= for Helm windows, use the original default actions instead.
   - Magit: Don't allow magit-diff buffers to select the current window. This prevents accidentally covering up the COMMIT_MSG window.
   - R/ESS: Revert ESS's configuration of =reusable-frames=, so that we only pop up windows in the current frame.
